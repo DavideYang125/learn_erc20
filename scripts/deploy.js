@@ -1,20 +1,18 @@
 const hre = require("hardhat");
 
 async function main() {
-  const initialSupply = 1000000;
-  
-  // 获取合约工厂
+  // 1. 获取合约工厂（无需参数）
   const VSampleToken = await hre.ethers.getContractFactory("VSampleToken");
   
-  // 部署合约
-  const token = await VSampleToken.deploy(initialSupply);
+  // 2. 部署合约（无参构造函数）
+  const token = await VSampleToken.deploy();
   
-  // 等待部署确认
+  // 3. 等待部署完成
   await token.waitForDeployment();
   
-  // 获取合约地址
-  const tokenAddress = await token.getAddress();
-  console.log(`Token deployed to: ${tokenAddress}`);
+  // 4. 输出结果
+  console.log(`Token deployed to: ${token.target}`);
+  console.log(`Total supply: ${await token.totalSupply()}`);
 }
 
 main().catch((error) => {
