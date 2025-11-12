@@ -2,7 +2,7 @@ const hre = require("hardhat");
 
 async function main() {
   // 1. 获取合约工厂（无需参数）
-  const VSampleToken = await hre.ethers.getContractFactory("VSampleToken");
+  const VSampleToken = await hre.ethers.getContractFactory("OldVSampleToken");
   
   // 2. 部署合约（无参构造函数）
   const token = await VSampleToken.deploy();

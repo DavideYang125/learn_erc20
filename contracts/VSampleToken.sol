@@ -13,9 +13,9 @@ contract VSampleToken is ERC20, Ownable {
     uint256 public constant MAX_SUPPLY = 1000000 * 10**18;
     
     struct ClaimRecord {
-        uint32 lastClaimDay;   // 使用uint32存储天数（节省gas）
-        uint8 dailyClaimCount; // uint8足够存储≤255次
-        uint96 totalClaimed;   // 足够存储1000e18
+        uint32 lastClaimDay;  
+        uint8 dailyClaimCount;
+        uint96 totalClaimed; 
     }
     
     mapping(address => ClaimRecord) public claimRecords;
@@ -36,7 +36,7 @@ contract VSampleToken is ERC20, Ownable {
     
     function claim() external {
         address user = msg.sender;
-        _checkReserve(); // 所有人均需满足储备金要求
+        _checkReserve(); 
 
         if (user == owner()) {
             _transfer(address(this), user, DAILY_CLAIM_AMOUNT);
@@ -52,7 +52,6 @@ contract VSampleToken is ERC20, Ownable {
             record.dailyClaimCount = 0;
         }
         
-        // 验证规则（添加中文错误提示）
         require(record.dailyClaimCount < DAILY_CLAIM_LIMIT, "Daily limit reached");
         require(
             record.totalClaimed + DAILY_CLAIM_AMOUNT <= TOTAL_CLAIM_LIMIT, 
